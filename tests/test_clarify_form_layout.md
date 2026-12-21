@@ -32,7 +32,7 @@ User confirmed a real form screenshot with **bold inline option titles, normal-w
 
 User preference reinforced: **try a small real result instead of spending time on speculative discussion**. Preserve Decide -> Try -> Adjust and move on once adequate quality is demonstrated.
 
-## v0.3.4 follow-up acceptance (pending real UI test)
+## v0.3.4 follow-up acceptance (historical; field behaviour superseded by v0.3.5)
 
 - Present 3–5 genuinely independent user-owned questions in one round. A single question is justified only by a real dependency or if just one matters. Check for serial Q1–Q9 regressions.
 - Vary the answer count (e.g. two ordinary choices plus Other; four ordinary choices plus Other). **Other / own solution** must always be last, using the next available option letter.
@@ -41,3 +41,14 @@ User preference reinforced: **try a small real result instead of spending time o
 - Preserve v0.3.3 bold-inline radio layout and functioning copy/submit actions.
 
 **Status:** changes authored in v0.3.4; interaction and grouping are not yet empirically verified.
+
+## v0.3.5 regression retest: always-visible per-question field (pending)
+
+Pilot feedback (2026-12-22): characters were lost while typing into the conditional Other field. The user prefers a permanently visible field that also allows qualified answers to ordinary choices. The underlying cause has not been established.
+
+- Open a fresh chat with v0.3.5 and show one choice question, then a round of 3–5. Verify that each question has its own editable field immediately below the options before any selection changes; general remarks remain separate.
+- With A preselected, type a multiline qualification without selecting Other. Switch to B, then Other, then back to B: verify the field stays visible and the exact text survives. Type and edit again, including accented characters and paste, checking there is no truncation or character loss.
+- Enter distinct notes for different questions. Verify Copy and Submit both include the final selected option and the full non-empty note under the correct question number, including when an ordinary option is selected. Copy must not submit. Empty optional notes must not block ordinary choices.
+- Test the same qualified-answer semantics with the plain-text fallback. Preserve accepted radio layout and grouping, preselection, explicit submission and separate general remarks.
+
+**Status:** guidance and regression scenarios updated; actual UI behaviour requires a fresh installed-skill pilot. No claim that this change fixes all host input defects.
