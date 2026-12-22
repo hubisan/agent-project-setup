@@ -52,3 +52,15 @@ Pilot feedback (2026-12-22): characters were lost while typing into the conditio
 - Test the same qualified-answer semantics with the plain-text fallback. Preserve accepted radio layout and grouping, preselection, explicit submission and separate general remarks.
 
 **Status:** guidance and regression scenarios updated; actual UI behaviour requires a fresh installed-skill pilot. No claim that this change fixes all host input defects.
+
+## v0.3.7 host notes and narrower trigger (pending)
+
+Observed on 2026-12-22 in the Claude app: a form built with the inline HTML widget following the v0.3.5 rules was submitted successfully, with all three selections and the per-question remarks under the correct question numbers. This was a hand-built form in a normal chat, **not** an installed-skill run. The Copy action, narrow widths and the ChatGPT behaviour were not tested.
+
+- Install v0.3.7 in Claude and in ChatGPT, open a fresh chat in each and use the same prompt: "Kläre mit aps-clarify die offenen Fragen zu meiner Menüplanung-App."
+- Claude: verify that the inline HTML form is used instead of the built-in question card, and that Copy and Submit include every selection and remark.
+- ChatGPT: verify that the native form still appears as in v0.3.5 and does not fall back to plain text.
+- Terminal: verify numbered plain-text questions with lettered options.
+- Trigger: a small task with one minor ambiguity must not start the skill; a larger project with several open decisions, or an explicit request, must.
+
+**Status:** guidance updated; fresh installed-skill retests are pending on all hosts.
