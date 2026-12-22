@@ -43,6 +43,14 @@ Brief context (only if needed): A means ..., B means ...
 
 Keep title bold and description normal-weight, inline in the same radio option. Never create separate description fields for each radio option. The recommendation must be preselected only when defensible, remain editable, and require an explicit user submission. Preserve the always-visible per-question free-text field, the separate compact optional general-comments field and the **working copy/submit buttons**. Group 3–5 independent questions per round rather than asking them serially; reserve single-question rounds for real blockers or when only one user decision is necessary. Check narrow and wide views in the real host; use plain text if the host cannot render a reliable form. In plain text, explicitly invite an optional note alongside any numbered choice.
 
+## Host notes
+
+One version of this skill serves all tools. Apply only the note for the current host; without a matching note, use the general rules above.
+
+- **Claude (web, desktop, mobile app):** when an inline HTML widget tool is available (e.g. `show_widget`), build the form with it: native radio inputs, one always-visible textarea per question, a general-comments textarea, and both action buttons. Submit with `sendPrompt(text)`. Copy with the clipboard API and, if that is blocked, show the text selected for manual copying. Do not use the built-in question card (`AskUserQuestion`) for these rounds: it limits the number of options and has no always-visible free-text field.
+- **ChatGPT, Codex and other hosts:** the general rules above apply unchanged. Use the host's own interactive form when it has one; the Claude note does not apply.
+- **Any host that cannot show a form (e.g. a terminal):** use numbered plain-text questions with lettered options and invite a note alongside each choice, e.g. `Q1: A, but ...`.
+
 ## After each round
 
 Update the active question frontier. Reuse established answers, research factual unknowns, decide safe defaults, consolidate overlapping questions, and defer non-blockers before asking again. Summarise only at consequential milestones or when an answer materially changes other choices, rather than after every round. Stop questioning when meaningful work can continue.
